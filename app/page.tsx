@@ -35,14 +35,19 @@ export default function Home() {
 
       <ul className="mt-4 list-disc pl-6">
         {tasks.map((task, i) => (
-          <li key={i}>
-            {task}
-            <button onClick={() => deleteTask(i)} className="ml-2">
-              ❌
-            </button>
-          </li>
+          <TaskItem key={i} task={task} onDelete={() => deleteTask(i)} />
         ))}
       </ul>
     </main>
+  );
+}
+function TaskItem({ task, onDelete }: { task: string; onDelete: () => void }) {
+  return (
+    <li className="mt-2 rounded bg-gray-800 px-3 py-2">
+      {task}
+      <button onClick={onDelete} className="ml-2">
+        ❌
+      </button>
+    </li>
   );
 }
