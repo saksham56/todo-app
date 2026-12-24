@@ -18,6 +18,12 @@ export default function Home() {
   return (
     <main className="p-8">
       <h1 className="text-3xl font-bold">My To-Do List</h1>
+      <p className="mt-2">You have {tasks.length} tasks</p>
+      {tasks.length === 0 ? (
+  <p className="mt-4">Nothing to do 🎉</p>
+) : (
+  <p className="mt-4">Keep going! 💪</p>
+)}
 
       <input
         value={text}
